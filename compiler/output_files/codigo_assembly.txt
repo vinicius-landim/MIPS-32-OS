@@ -1,0 +1,64 @@
+    addi $sp, $zero, 992
+    addi $fp, $zero, 992
+    addi $sp, $sp, -1
+    j main
+gcd:
+    sw $ra, -1($fp)
+    lw $t2, -3($fp)
+    addi $t3, $zero, 0
+    bne $t2, $t3, L1
+    lw $t4, -2($fp)
+    add $ret, $t4, $zero
+    j END_gcd
+    j L2
+L1:
+    lw $t5, -3($fp)
+    lw $t7, -2($fp)
+    lw $t10, -2($fp)
+    lw $t11, -3($fp)
+    div $t9, $t10, $t11
+    lw $t12, -3($fp)
+    mul $t8, $t9, $t12
+    sub $t6, $t7, $t8
+    addi $sp, $sp, -1
+    sw $fp, 0($sp)
+    add $fp, $sp, $zero
+    addi $sp, $sp, -1
+    addi $sp, $sp, -1
+    sw $t5, 0($sp)
+    addi $sp, $sp, -1
+    sw $t6, 0($sp)
+    jal gcd
+    add $t13, $ret, $zero
+    add $ret, $t13, $zero
+    j END_gcd
+L2:
+END_gcd:
+    lw $ra, -1($fp)
+    addi $sp, $fp, 1
+    lw $fp, 0($fp)
+    jr $ra
+main:
+    addi $sp, $sp, -1
+    addi $sp, $sp, -1
+    sysin
+    add $t14, $io, $zero
+    sw $t14, -2($fp)
+    sysin
+    add $t15, $io, $zero
+    sw $t15, -3($fp)
+    lw $t16, -2($fp)
+    lw $t17, -3($fp)
+    addi $sp, $sp, -1
+    sw $fp, 0($sp)
+    add $fp, $sp, $zero
+    addi $sp, $sp, -1
+    addi $sp, $sp, -1
+    sw $t16, 0($sp)
+    addi $sp, $sp, -1
+    sw $t17, 0($sp)
+    jal gcd
+    add $t18, $ret, $zero
+    add $io, $zero, $t18
+    sysout
+    endp

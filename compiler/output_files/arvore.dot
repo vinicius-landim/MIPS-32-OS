@@ -1,0 +1,79 @@
+digraph AST {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fillcolor="lightgoldenrod1", fontname="Consolas"];
+  edge [fontname="Consolas"];
+  node0x607a6c2eaed0 [shape="box", fillcolor="lightcoral", label="Fun: gcd()\n(int)\n[global]"];
+  node0x607a6c2eaed0 -> node0x607a6c2ea550;
+  node0x607a6c2ea550 [shape="box", fillcolor="palegreen", label="Param: u\n(int)\n[gcd]"];
+  node0x607a6c2ea550 -> node0x607a6c2ea5f0 [style=dashed, color=gray40];
+  { rank=same; node0x607a6c2ea550; node0x607a6c2ea5f0; }
+  node0x607a6c2ea5f0 [shape="box", fillcolor="palegreen", label="Param: v\n(int)\n[gcd]"];
+  node0x607a6c2eaed0 -> node0x607a6c2eae70;
+  node0x607a6c2eae70 [shape="box", fillcolor="lightblue", label="{ }"];
+  node0x607a6c2eae70 -> node0x607a6c2eae10;
+  node0x607a6c2eae10 [shape="box", fillcolor="lightblue", label="if"];
+  node0x607a6c2eae10 -> node0x607a6c2ea770;
+  node0x607a6c2ea770 [shape="circle", fillcolor="plum", label="=="];
+  node0x607a6c2ea770 -> node0x607a6c2ea690;
+  node0x607a6c2ea690 [shape="ellipse", fillcolor="lightyellow", label="v"];
+  node0x607a6c2ea770 -> node0x607a6c2ea710;
+  node0x607a6c2ea710 [shape="ellipse", fillcolor="lightgrey", label="0"];
+  node0x607a6c2eae10 -> node0x607a6c2ea870;
+  node0x607a6c2ea870 [shape="box", fillcolor="lightblue", label="return"];
+  node0x607a6c2ea870 -> node0x607a6c2ea7f0;
+  node0x607a6c2ea7f0 [shape="ellipse", fillcolor="lightyellow", label="u"];
+  node0x607a6c2eae10 -> node0x607a6c2eadb0;
+  node0x607a6c2eadb0 [shape="box", fillcolor="lightblue", label="return"];
+  node0x607a6c2eadb0 -> node0x607a6c2ead30;
+  node0x607a6c2ead30 [shape="box", fillcolor="aquamarine", label="Call: gcd()"];
+  node0x607a6c2ead30 -> node0x607a6c2ea910;
+  node0x607a6c2ea910 [shape="ellipse", fillcolor="lightyellow", label="v"];
+  node0x607a6c2ea910 -> node0x607a6c2eacd0 [style=dashed, color=gray40];
+  { rank=same; node0x607a6c2ea910; node0x607a6c2eacd0; }
+  node0x607a6c2eacd0 [shape="circle", fillcolor="plum", label="-"];
+  node0x607a6c2eacd0 -> node0x607a6c2ea9b0;
+  node0x607a6c2ea9b0 [shape="ellipse", fillcolor="lightyellow", label="u"];
+  node0x607a6c2eacd0 -> node0x607a6c2eac70;
+  node0x607a6c2eac70 [shape="circle", fillcolor="plum", label="*"];
+  node0x607a6c2eac70 -> node0x607a6c2eab70;
+  node0x607a6c2eab70 [shape="circle", fillcolor="plum", label="/"];
+  node0x607a6c2eab70 -> node0x607a6c2eaa50;
+  node0x607a6c2eaa50 [shape="ellipse", fillcolor="lightyellow", label="u"];
+  node0x607a6c2eab70 -> node0x607a6c2eaaf0;
+  node0x607a6c2eaaf0 [shape="ellipse", fillcolor="lightyellow", label="v"];
+  node0x607a6c2eac70 -> node0x607a6c2eabf0;
+  node0x607a6c2eabf0 [shape="ellipse", fillcolor="lightyellow", label="v"];
+  node0x607a6c2eaed0 -> node0x607a6c2eb6d0 [style=dashed, color=gray40];
+  { rank=same; node0x607a6c2eaed0; node0x607a6c2eb6d0; }
+  node0x607a6c2eb6d0 [shape="box", fillcolor="lightcoral", label="Fun: main()\n(void)\n[global]"];
+  node0x607a6c2eb6d0 -> node0x607a6c2eb670;
+  node0x607a6c2eb670 [shape="box", fillcolor="lightblue", label="{ }"];
+  node0x607a6c2eb670 -> node0x607a6c2eaf90;
+  node0x607a6c2eaf90 [shape="box", fillcolor="palegreen", label="Var: x\n(int)\n[main]"];
+  node0x607a6c2eaf90 -> node0x607a6c2eb030 [style=dashed, color=gray40];
+  { rank=same; node0x607a6c2eaf90; node0x607a6c2eb030; }
+  node0x607a6c2eb030 [shape="box", fillcolor="palegreen", label="Var: y\n(int)\n[main]"];
+  node0x607a6c2eb670 -> node0x607a6c2eb1f0;
+  node0x607a6c2eb1f0 [shape="circle", fillcolor="gold", label="="];
+  node0x607a6c2eb1f0 -> node0x607a6c2eb0d0;
+  node0x607a6c2eb0d0 [shape="ellipse", fillcolor="lightyellow", label="x"];
+  node0x607a6c2eb1f0 -> node0x607a6c2eb170;
+  node0x607a6c2eb170 [shape="box", fillcolor="aquamarine", label="Call: input()"];
+  node0x607a6c2eb1f0 -> node0x607a6c2eb390 [style=dashed, color=gray40];
+  { rank=same; node0x607a6c2eb1f0; node0x607a6c2eb390; }
+  node0x607a6c2eb390 [shape="circle", fillcolor="gold", label="="];
+  node0x607a6c2eb390 -> node0x607a6c2eb270;
+  node0x607a6c2eb270 [shape="ellipse", fillcolor="lightyellow", label="y"];
+  node0x607a6c2eb390 -> node0x607a6c2eb310;
+  node0x607a6c2eb310 [shape="box", fillcolor="aquamarine", label="Call: input()"];
+  node0x607a6c2eb390 -> node0x607a6c2eb5f0 [style=dashed, color=gray40];
+  { rank=same; node0x607a6c2eb390; node0x607a6c2eb5f0; }
+  node0x607a6c2eb5f0 [shape="box", fillcolor="aquamarine", label="Call: output()"];
+  node0x607a6c2eb5f0 -> node0x607a6c2eb570;
+  node0x607a6c2eb570 [shape="box", fillcolor="aquamarine", label="Call: gcd()"];
+  node0x607a6c2eb570 -> node0x607a6c2eb450;
+  node0x607a6c2eb450 [shape="ellipse", fillcolor="lightyellow", label="x"];
+  node0x607a6c2eb450 -> node0x607a6c2eb4f0 [style=dashed, color=gray40];
+  { rank=same; node0x607a6c2eb450; node0x607a6c2eb4f0; }
+  node0x607a6c2eb4f0 [shape="ellipse", fillcolor="lightyellow", label="y"];
+}

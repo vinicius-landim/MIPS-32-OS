@@ -1,0 +1,25 @@
+Nome do Simbolo   |  Tipo      |  Classificacao  |  Escopo          |  Loc  |  Linhas
+-----------------------------------------------------------------------------------------
+main              |  void      |  Funcao         |  global          |  -    |  11 
+gcd               |  int       |  Funcao         |  global          |  -    |  4 7 14 
+mem_write         |  void      |  Funcao         |  global          |  -    |  0 
+mem_read          |  int       |  Funcao         |  global          |  -    |  0 
+epc_write         |  void      |  Funcao         |  global          |  -    |  0 
+epc_read          |  int       |  Funcao         |  global          |  -    |  0 
+get_exception_id  |  int       |  Funcao         |  global          |  -    |  0 
+setquantum        |  void      |  Funcao         |  global          |  -    |  0 
+lcd_display_wait  |  void      |  Funcao         |  global          |  -    |  0 
+lcd_display       |  void      |  Funcao         |  global          |  -    |  0 
+restore_context   |  void      |  Funcao         |  global          |  -    |  0 
+save_context      |  void      |  Funcao         |  global          |  -    |  0 
+setbase           |  void      |  Funcao         |  global          |  -    |  0 
+runp              |  void      |  Funcao         |  global          |  -    |  0 
+save_inst         |  void      |  Funcao         |  global          |  -    |  0 
+hd_write          |  void      |  Funcao         |  global          |  -    |  0 
+hd_read           |  int       |  Funcao         |  global          |  -    |  0 
+output            |  void      |  Funcao         |  global          |  -    |  0 14 
+input             |  int       |  Funcao         |  global          |  -    |  0 13 
+v                 |  int       |  Variavel       |  gcd             |  1    |  4 6 7 
+u                 |  int       |  Variavel       |  gcd             |  0    |  4 6 7 
+y                 |  int       |  Variavel       |  main            |  1    |  12 13 14 
+x                 |  int       |  Variavel       |  main            |  0    |  12 13 14 
