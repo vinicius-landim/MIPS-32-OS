@@ -24,26 +24,17 @@ Developed as an undergraduate Computer Engineering project at **ICT-UNIFESP** (S
 
 ---
 
-## System Architecture
+## Operating System Features
 
-The repository is organized around three tightly coupled layers:
-
-- **Hardware (`processor/`):** A single-cycle MIPS-32 CPU extended with a system register bank, a single-cycle exception/mode-switching mechanism (kernel vs. user), a 32-bit hardware instruction timer, a BIOS ROM, a RAM-based hard disk with a dedicated controller, and a hardware-backed LCD controller storing 2×16 status/menu messages.
-- **Compiler (`compiler/`):** Translates high-level C- code into MIPS-32 machine code (via AST, semantic analysis, quadruple intermediate representation, assembly generation, and binary encoding). Extended with shift operators (`<<`, `>>`), built-in hardware-control functions, and separate compilation modes for the kernel and user programs.
-- **Operating System (`os/`):** A monolithic kernel written entirely in C- structured as an interactive shell loop. It coordinates boot handoff, process scheduling, memory partitioning, file management, and syscall-mediated I/O.
+- **Boot & Self-Test (BIOS):** Runs **startup diagnostics** and loads the OS from the emulated hard disk into Instruction Memory.
+- **Process Management:** Supports **single-tasking** and **multitasking** modes with **preemptive Round-Robin scheduling** for up to 10 processes.
+- **Memory Management:** Partitions memory between the kernel and user processes using **hardware base-register relocation**.
+- **File System:** Manages up to 15 user programs on disk with **listing**, **renaming**, **logical deletion**, and **on-board creation** via switches.
+- **I/O & System Calls:** Mediates all peripheral access through **`SYSIN` and `SYSOUT` traps**, keeping the LCD exclusive to the kernel.
 
 ---
 
 ## Datapath
-
-The single-cycle datapath executes each instruction—including transitions between kernel and user modes—within one clock cycle. It integrates the core MIPS-32 components (Program Counter, Register File, 32-bit ALU, Control Unit, Branch Logic Unit) with OS-specific hardware extensions:
-
-- **BIOS Multiplexer:** On reset, `bios_mode` is asserted so the CPU fetches from the 512-word BIOS ROM until `BIOSEND` clears the flag and resets `PC` to `0`.
-- **Instruction Memory Relocation:** Converted from ROM to RAM and split between the OS (`0–2047`) and the active user program (`2048–3071`). In user mode, instruction fetches are translated to `2048 + PC[9:0]`.
-- **Data Memory Relocation:** Every ALU-computed memory address is offset by the hardware base register (`physical_addr = base + ALU_addr`), isolating each process in its own 1,024-word frame.
-- **System Registers & Exception Logic:** Stores `EPC`, `KPC`, exception cause, `dm_base`, `quantum`, `bios_mode`, and execution mode (`kernel`/`user`). Prioritizes next-`PC` selection in the order `BIOSEND` > `RUNP` > exception return.
-- **Hardware Timer:** Counts executed instructions exclusively in user mode (ignoring I/O stall cycles) and triggers a preemption exception when the configured `quantum` expires.
-- **Emulated Hard Disk & LCD:** Interfaced via dedicated controller modules for track/sector addressing and kernel-exclusive status output.
 
 ![MIPS-32 OS Datapath Schematic](docs/figs/MIPS_32_Datapath_OS.png)
 
@@ -150,17 +141,7 @@ The compiler accepts a target flag to distinguish privileged and unprivileged bi
 - **`--os`:** Compiles `input()`/`output()` directly to `IN`/`OUT` and appends `HALT` at the end of `main()`.
 - **`--user`:** Compiles `input()`/`output()` to `SYSIN`/`SYSOUT` (passing data through register `$1` / `$io`) and appends `ENDP` at the end of `main()`.
 
-In both modes, binaries are generated starting at logical address `0` with stack and frame pointers (`$sp`, `$fp`) initialized to `992`, reserving offsets `993–1023` for context saving. Shift operators (`<<`, `>>`) map to `SLL`/`SRL` with constant shift amounts in `0–31`.
-
 ---
-
-## Operating System Features
-
-- **Boot & Self-Test (BIOS):** Runs **startup diagnostics** and loads the OS from the emulated hard disk into Instruction Memory.
-- **Process Management:** Supports **single-tasking** and **multitasking** modes with **preemptive Round-Robin scheduling** for up to 10 processes.
-- **Memory Management:** Partitions memory between the kernel and user processes using **hardware base-register relocation**.
-- **File System:** Manages up to 15 user programs on disk with **listing**, **renaming**, **logical deletion**, and **on-board creation** via switches.
-- **I/O & System Calls:** Mediates all peripheral access through **`SYSIN` and `SYSOUT` traps**, keeping the LCD exclusive to the kernel.
 
 ## Repository Structure
 
@@ -170,3 +151,4 @@ In both modes, binaries are generated starting at logical address `0` with stack
 ├── processor/      # SystemVerilog/Verilog modules for the MIPS-32 CPU, memory, and peripherals
 ├── docs/           # Full technical report (report.pdf), diagrams, and FPGA test figures
 └── README.md       # Project documentation
+```
